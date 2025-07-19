@@ -1,0 +1,19 @@
+
+sources:
+  log_source:
+    type: "file"
+    include: ["/tmp/app-data.log"] 
+    read_from: "beginning"         
+    fingerprint: 
+      strategy: "checksum"    
+    data_dir: "./vector_checkpoints"
+
+sinks:
+  kafka_sink:
+    type: "kafka"
+    inputs: ["log_source"] 
+    bootstrap_servers: "localhost:9092"
+    topic: "log-stream"      
+    encoding:
+      codec: "json"     
+                             
